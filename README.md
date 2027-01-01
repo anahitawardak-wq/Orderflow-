@@ -1,6 +1,6 @@
-# OrderFlow
+# Afg King
 
-OrderFlow is a mobile-friendly, static business workspace for tracking products, sales, expenses, and suppliers.
+Afg King is a mobile-friendly, static business workspace for tracking products, sales, expenses, and suppliers.
 
 ## Run locally
 
