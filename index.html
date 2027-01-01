@@ -1,60 +1,84 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OrderFlow | Business Management</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252c43}
-.logo{font-size:25px;font-weight:bold;color:#9b8cff}
-nav a{color:#ddd;text-decoration:none;margin-left:20px}
-.hero{text-align:center;padding:85px 20px}
-.hero h1{font-size:48px;margin:10px}
-.hero h1 span{color:#9b8cff}
-.hero p{color:#aab2c8;font-size:18px;line-height:1.7;max-width:650px;margin:20px auto}
-.btn{display:inline-block;background:#8b78ff;color:white;padding:15px 25px;border-radius:10px;text-decoration:none;font-weight:bold}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:35px 7%}
-.card{background:#151d32;padding:28px;border:1px solid #303953;border-radius:14px}
-.card h3{color:#a99aff}
-.card p{color:#aab2c8;line-height:1.6}
-footer{text-align:center;padding:30px;color:#929bb2}
-@media(max-width:600px){.hero h1{font-size:36px}nav a{margin-left:8px;font-size:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OrderFlow helps small businesses keep sales, inventory, suppliers, and expenses organized in one simple workspace.">
+  <meta name="theme-color" content="#6366f1">
+  <title>OrderFlow — Business overview</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
 </head>
 <body>
-<header>
-<div class="logo">OrderFlow.</div>
-<nav>
-<a href="#features">Features</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
-<section class="hero">
-<h1>Manage Your Business <span>Smarter.</span></h1>
-<p>OrderFlow helps small businesses manage inventory, sales, suppliers and expenses in one simple platform.</p>
-<a class="btn" href="#features">Explore Features</a>
-</section>
-<section class="features" id="features">
-<div class="card">
-<h3>Inventory Management</h3>
-<p>Organize products and monitor stock levels.</p>
-</div>
-<div class="card">
-<h3>Sales Tracking</h3>
-<p>Keep track of business sales and orders.</p>
-</div>
-<div class="card">
-<h3>Supplier Management</h3>
-<p>Manage suppliers and purchasing information.</p>
-</div>
-<div class="card">
-<h3>Business Reports</h3>
-<p>Understand expenses and business performance.</p>
-</div>
-</section>
-<footer id="contact">© 2027 OrderFlow. All rights reserved.</footer>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="./index.html" aria-label="OrderFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 12 2.5 2.5L16.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>OrderFlow</span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Workspace">
+        <button class="nav-link is-active" type="button" data-view="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</button>
+        <button class="nav-link" type="button" data-view="sales"><span class="nav-icon" aria-hidden="true">↗</span>Sales</button>
+        <button class="nav-link" type="button" data-view="products"><span class="nav-icon" aria-hidden="true">▦</span>Inventory</button>
+        <button class="nav-link" type="button" data-view="expenses"><span class="nav-icon" aria-hidden="true">−</span>Expenses</button>
+        <button class="nav-link" type="button" data-view="suppliers"><span class="nav-icon" aria-hidden="true">♧</span>Suppliers</button>
+        <button class="nav-link" type="button" data-view="reports"><span class="nav-icon" aria-hidden="true">▤</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" type="button" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings & backup</button>
+        <div class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span><span>Your data stays on this device</span></div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 12 2.5 2.5L16.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>OrderFlow</span>
+        </div>
+        <div class="topbar-date" id="today-label"></div>
+        <button class="button button-primary top-action" type="button" data-action="new-sale">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>New sale</span>
+        </button>
+      </header>
+
+      <nav class="mobile-nav" aria-label="Main navigation">
+        <button class="mobile-nav-link is-active" type="button" data-view="dashboard" aria-current="page"><span aria-hidden="true">⌂</span><span>Home</span></button>
+        <button class="mobile-nav-link" type="button" data-view="sales"><span aria-hidden="true">↗</span><span>Sales</span></button>
+        <button class="mobile-nav-link" type="button" data-view="products"><span aria-hidden="true">▦</span><span>Stock</span></button>
+        <button class="mobile-nav-link" type="button" data-view="expenses"><span aria-hidden="true">−</span><span>Expenses</span></button>
+        <button class="mobile-nav-link" type="button" data-view="more"><span aria-hidden="true">•••</span><span>More</span></button>
+      </nav>
+
+      <main id="main-content" tabindex="-1">
+        <div id="page-content" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="modal-head">
+      <div><p class="eyebrow">ORDERFLOW</p><h2 id="dialog-title">Add record</h2></div>
+      <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="record-form" novalidate>
+      <div class="modal-fields" id="dialog-fields"></div>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" data-action="close-dialog">Cancel</button>
+        <button class="button button-primary" id="form-submit" type="submit">Save record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input class="visually-hidden" id="import-file" type="file" accept="application/json,.json" tabindex="-1" aria-label="Choose an OrderFlow backup file">
 </body>
 </html>
