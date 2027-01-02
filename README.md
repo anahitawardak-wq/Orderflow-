@@ -1,6 +1,6 @@
-# Afg King
+# Na3eer.github.io
 
-Afg King is a mobile-friendly, static business workspace for tracking products, sales, expenses, and suppliers.
+Na3eer.github.io is a mobile-friendly, static business workspace for tracking products, sales, expenses, and suppliers.
 
 ## Run locally
 
