@@ -2,6 +2,10 @@
 
 Na3eer.github.io is a mobile-friendly, static business workspace for tracking products, sales, expenses, and suppliers.
 
+## Website
+
+Official site: https://na3eer.github.io/
+
 ## Run locally
 
 Open `index.html` in a modern browser or serve the repository as a static site. No build step or dependencies are required.
