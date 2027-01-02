@@ -17,7 +17,7 @@ const pageTitles = {
   suppliers: ["Suppliers", "Keep important supplier details close at hand."],
   reports: ["Reports", "A simple snapshot of your business performance."],
   settings: ["Settings & backup", "Manage your local data and keep a safe copy."],
-  more: ["More", "Everything else you need to manage OrderFlow."]
+  more: ["More", "Everything else you need to manage Na3eer.github.io."]
 };
 
 let toastTimer = 0;
@@ -66,7 +66,7 @@ function loadStore() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return emptyStore();
     const parsed = JSON.parse(saved);
-    if (!isValidStore(parsed)) throw new Error("The saved OrderFlow data has an unsupported format.");
+    if (!isValidStore(parsed)) throw new Error("The saved Na3eer.github.io data has an unsupported format.");
     return parsed;
   } catch (error) {
     showToast(error instanceof SyntaxError ? "Saved data could not be read. A new workspace was opened." : error.message, true);
@@ -153,7 +153,7 @@ function setActiveView(view) {
 }
 
 function heading(title, subtitle, action = "") {
-  return `<div class="page-heading"><div><p class="eyebrow">ORDERFLOW WORKSPACE</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle)}</p></div>${action ? `<div class="heading-actions">${action}</div>` : ""}</div>`;
+  return `<div class="page-heading"><div><p class="eyebrow">NA3EER.GITHUB.IO WORKSPACE</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle)}</p></div>${action ? `<div class="heading-actions">${action}</div>` : ""}</div>`;
 }
 
 function actionButton(action, label, primary = true) {
@@ -375,9 +375,9 @@ function renderReports() {
 
 function renderSettings() {
   return `${heading("Settings & backup", "Your business data is stored only in this browser on this device.")}
-    <div class="notice" role="note">OrderFlow does not send your information to a server. Export a backup regularly, and keep it somewhere safe if you clear browser data or change devices.</div>
+    <div class="notice" role="note">Na3eer.github.io does not send your information to a server. Export a backup regularly, and keep it somewhere safe if you clear browser data or change devices.</div>
     <section class="panel backup-card panel-spaced"><div><h2>Export your data</h2><p>Download a JSON backup containing all your products, sales, expenses, and supplier records.</p></div>${actionButton("export-data", "↓ Download backup", false)}</section>
-    <section class="panel backup-card"><div><h2>Restore a backup</h2><p>Replace this browser's OrderFlow data with a previously exported JSON file. The current records will be overwritten.</p></div>${actionButton("import-data", "↑ Import backup", false)}</section>
+    <section class="panel backup-card"><div><h2>Restore a backup</h2><p>Replace this browser's Na3eer.github.io data with a previously exported JSON file. The current records will be overwritten.</p></div>${actionButton("import-data", "↑ Import backup", false)}</section>
     <section class="panel panel-spaced"><div class="panel-heading"><div><h2>Workspace summary</h2><p>Records stored in this browser</p></div></div><div class="simple-list"><div class="list-row"><span>Products</span><strong>${number(store.products.length)}</strong></div><div class="list-row"><span>Sales</span><strong>${number(store.sales.length)}</strong></div><div class="list-row"><span>Expenses</span><strong>${number(store.expenses.length)}</strong></div><div class="list-row"><span>Suppliers</span><strong>${number(store.suppliers.length)}</strong></div></div></section>`;
 }
 
@@ -387,13 +387,13 @@ function renderMore() {
     ["reports", "▤", "Reports", "Review revenue and expenses"],
     ["settings", "⚙", "Settings & backup", "Export or restore your data"]
   ];
-  return `${heading("More", "Everything else you need to manage OrderFlow.")}<section class="panel">${links.map(([view, icon, title, description]) => `<button class="list-row more-link" type="button" data-view="${view}"><span class="stat-icon" aria-hidden="true">${icon}</span><span class="more-link-copy"><span class="item-name">${title}</span><span class="item-detail">${description}</span></span><span aria-hidden="true">›</span></button>`).join("")}</section>`;
+  return `${heading("More", "Everything else you need to manage Na3eer.github.io.")}<section class="panel">${links.map(([view, icon, title, description]) => `<button class="list-row more-link" type="button" data-view="${view}"><span class="stat-icon" aria-hidden="true">${icon}</span><span class="more-link-copy"><span class="item-name">${title}</span><span class="item-detail">${description}</span></span><span aria-hidden="true">›</span></button>`).join("")}</section>`;
 }
 
 function render() {
   todayLabel.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(new Date());
   const [title, subtitle] = pageTitles[activeView] || pageTitles.dashboard;
-  document.title = `OrderFlow — ${title}`;
+  document.title = `Na3eer.github.io — ${title}`;
   const views = {
     dashboard: renderDashboard,
     products: renderProducts,
@@ -699,10 +699,10 @@ function exportData() {
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.href = url;
-    link.download = `orderflow-backup-${localDate()}.json`;
+    link.download = `na3eer-github-io-backup-${localDate()}.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Your OrderFlow backup is ready.");
+    showToast("Your Na3eer.github.io backup is ready.");
   } catch (error) {
     showToast(`Could not export your backup: ${error.message}`, true);
   }
@@ -714,8 +714,8 @@ function importData(file) {
   reader.addEventListener("load", () => {
     try {
       const parsed = JSON.parse(String(reader.result));
-      if (!isValidStore(parsed)) throw new Error("This file is not a valid OrderFlow backup.");
-      if (!window.confirm("Importing this backup will replace all OrderFlow records in this browser. Continue?")) return;
+      if (!isValidStore(parsed)) throw new Error("This file is not a valid Na3eer.github.io backup.");
+      if (!window.confirm("Importing this backup will replace all Na3eer.github.io records in this browser. Continue?")) return;
       const imported = { version: 1, products: parsed.products, sales: parsed.sales, expenses: parsed.expenses, suppliers: parsed.suppliers };
       const saved = persistMutation((next) => Object.assign(next, imported));
       if (saved) showToast("Backup restored successfully.");
